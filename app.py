@@ -82,6 +82,15 @@ st.markdown("""
     .stTextInput input   { background:#0F1E2E !important; color:#C8D6E5 !important; border-color:#1E3A5A !important; border-radius:4px !important; }
     div[data-testid="metric-container"] { background:#0F1E2E; border:1px solid #1E3A5A; border-radius:6px; padding:1rem; }
 
+    /* Labels - make all visible */
+    label, .stTextInput label, .stNumberInput label,
+    .stSelectbox label, .stRadio label,
+    div[data-testid="stWidgetLabel"] p,
+    div[data-testid="stWidgetLabel"] { color:#D0DCE8 !important; font-weight:500 !important; }
+    .stRadio > label { color:#D0DCE8 !important; }
+    p, .stMarkdown p { color:#C8D6E5 !important; }
+    small, .stCaption { color:#8FA8C8 !important; }
+
     /* Button */
     .stButton>button {
         background: #1557A9 !important; color:#E8EDF3 !important;
@@ -334,7 +343,7 @@ with tab2:
                 gauge={
                     "axis": {"range":[configs[metric][0], configs[metric][1]],"tickcolor":"#5A7A9A"},
                     "bar":  {"color":"#4A8FD9","thickness":0.25},
-                    "steps": [{"range":s[:2],"color":s[2]+"33"} for s in steps_data],
+                    "steps": [{"range":s[:2],"color":s[2]} for s in steps_data],
                     "threshold":{"line":{"color":"#C8D6E5","width":2},"value":ref},
                     "bgcolor":PLOT_BG,
                 }
@@ -499,3 +508,4 @@ st.download_button(
 
 # ── Footer ────────────────────────────────────────────────────────────────────
 st.markdown('<div class="pro-footer">Powered by Financial Statement Analyzer</div>', unsafe_allow_html=True)
+
